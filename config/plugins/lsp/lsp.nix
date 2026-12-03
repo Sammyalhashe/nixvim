@@ -48,6 +48,12 @@
           enable = true;
           package = null;
         };
+        rust_analyzer = {
+          enable = true;
+          package = null;
+          installCargo = false;
+          installRustc = false;
+        };
         clangd = {
           enable = true;
           package = null;
