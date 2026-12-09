@@ -8,7 +8,7 @@
       };
 
       signature = {
-        enable = true;
+        enabled = true;
       };
 
       # Appearance settings to match the previous cmp config (roughly)
