@@ -7,6 +7,10 @@
 {
   plugins.octo = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.cmd = [ "Octo" ];
+    };
     # Pinned to pwntester/octo.nvim@5ae580d rather than tracking nixpkgs.
     package = pkgs.vimPlugins.octo-nvim.overrideAttrs (_: {
       name = "vimplugin-octo.nvim-0-unstable-2026-01-22";

@@ -55,22 +55,46 @@ in
       };
     };
 
-    dap-ui.enable = true;
-    dap-virtual-text.enable = true;
+    dap-ui = {
+      enable = true;
+      lazyLoad = {
+        enable = true;
+        settings.lazy = true;
+      };
+    };
+    dap-virtual-text = {
+      enable = true;
+      lazyLoad = {
+        enable = true;
+        settings.cmd = [
+          "DapVirtualTextEnable"
+          "DapVirtualTextDisable"
+          "DapVirtualTextToggle"
+          "DapVirtualTextForceRefresh"
+        ];
+      };
+    };
   };
 
   # Auto open/close the dap-ui panels with the debug session (community idiom;
   # no dedicated nixvim option for it). extraConfigLua concatenates across files.
   extraConfigLua = ''
-    local dap, dapui = require("dap"), require("dapui")
+    local dap = require("dap")
+    dap.listeners.before.event_initialized["dapui_config"] = function()
+      require("lz.n").trigger_load({ "nvim-dap-ui", "nvim-dap-virtual-text" })
+    end
     dap.listeners.after.event_initialized["dapui_config"] = function()
-      dapui.open()
+      require("dapui").open()
     end
     dap.listeners.before.event_terminated["dapui_config"] = function()
-      dapui.close()
+      if package.loaded["dapui"] then
+        require("dapui").close()
+      end
     end
     dap.listeners.before.event_exited["dapui_config"] = function()
-      dapui.close()
+      if package.loaded["dapui"] then
+        require("dapui").close()
+      end
     end
   '';
 
@@ -154,7 +178,12 @@ in
     {
       mode = "n";
       key = "<leader>du";
-      action.__raw = "function() require('dapui').toggle() end";
+      action.__raw = ''
+        function()
+          require('lz.n').trigger_load('nvim-dap-ui')
+          require('dapui').toggle()
+        end
+      '';
       options.desc = "Debug: Toggle UI";
     }
     {
@@ -169,7 +198,12 @@ in
         "v"
       ];
       key = "<leader>de";
-      action.__raw = "function() require('dapui').eval() end";
+      action.__raw = ''
+        function()
+          require('lz.n').trigger_load('nvim-dap-ui')
+          require('dapui').eval()
+        end
+      '';
       options.desc = "Debug: Eval/hover";
     }
   ];

@@ -8,6 +8,9 @@
 }:
 {
   config = {
+    luaLoader.enable = true;
+    plugins.lz-n.enable = true;
+
     extraConfigLuaPre =
       # lua
       ''

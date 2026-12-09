@@ -1,6 +1,10 @@
 _: {
   plugins.nvim-ufo = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings.event = [ "BufReadPost" ];
+    };
     setupLspCapabilities = true;
 
     settings = {
@@ -50,32 +54,37 @@ _: {
     foldcolumn = "1";
   };
 
-  keymaps = [
+  plugins.lz-n.keymaps = [
     {
+      plugin = "nvim-ufo";
       mode = "n";
       key = "zR";
-      action.__raw = "require('ufo').openAllFolds";
+      action.__raw = "function() require('ufo').openAllFolds() end";
       options.desc = "Ufo: Open all folds";
     }
     {
+      plugin = "nvim-ufo";
       mode = "n";
       key = "zM";
-      action.__raw = "require('ufo').closeAllFolds";
+      action.__raw = "function() require('ufo').closeAllFolds() end";
       options.desc = "Ufo: Close all folds";
     }
     {
+      plugin = "nvim-ufo";
       mode = "n";
       key = "zr";
       action.__raw = "function() require('ufo').openFoldsExceptKinds({ 'comment', 'imports' }) end";
       options.desc = "Ufo: Open all folds but comments and imports";
     }
     {
+      plugin = "nvim-ufo";
       mode = "n";
       key = "zm";
-      action.__raw = "require('ufo').closeFoldsWith";
+      action.__raw = "function() require('ufo').closeFoldsWith() end";
       options.desc = "Ufo: Close folds with level";
     }
     {
+      plugin = "nvim-ufo";
       mode = "n";
       key = "zK";
       action.__raw = "function() require('ufo').peekFoldedLinesUnderCursor() end";
