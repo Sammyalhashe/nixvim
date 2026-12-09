@@ -70,7 +70,6 @@ Plugins are organized by category in the `config/plugins/` directory:
 | | `config/plugins/editor/illuminate.nix` | Automatic highlighting of other uses of the word under the cursor. |
 | | `config/plugins/editor/todo-comments.nix` | Highlighting and searching for TODO, FIXME, and HACK comments. |
 | | `config/plugins/editor/claudecode.nix` | Integration with Claude AI for code assistance. |
-| | `config/plugins/editor/codecompanion.nix` | AI-powered coding companion. |
 | | `config/plugins/editor/mcphub.nix` | Model Context Protocol (MCP) hub integration. |
 | | `config/plugins/editor/navic.nix` | Breadcrumbs showing current code context. |
 | **UI** | `config/plugins/ui/bufferline.nix` | Modern tab-like bar for open buffers. |

@@ -42,7 +42,6 @@
     ./plugins/editor/illuminate.nix
     ./plugins/editor/todo-comments.nix
     ./plugins/editor/claudecode.nix
-    ./plugins/editor/codecompanion.nix
     ./plugins/editor/mcphub.nix
     ./plugins/editor/md-table-tidy.nix
     ./plugins/editor/navic.nix
