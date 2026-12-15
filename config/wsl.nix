@@ -52,6 +52,8 @@
 
     # Utils
     ./plugins/utils/extra_plugins.nix
+    ./plugins/utils/cheatsheet.nix
+    ./plugins/utils/fzf-lua.nix
     ./plugins/utils/markdown-preview.nix
     ./plugins/utils/markview.nix
     ./plugins/utils/mini.nix
