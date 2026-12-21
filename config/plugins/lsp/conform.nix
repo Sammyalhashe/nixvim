@@ -122,6 +122,7 @@
           bicep = [ "bicep" ];
           c = [ "clang_format" ];
           cpp = [ "clang_format" ];
+          rust = [ "rustfmt" ];
           bash = [
             "shellcheck"
             "shellharden"
