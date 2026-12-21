@@ -119,7 +119,6 @@
             stop_after_first = true;
           };
           terraform = [ "terraform_fmt" ];
-          bicep = [ "bicep" ];
           c = [ "clang_format" ];
           cpp = [ "clang_format" ];
           rust = [ "rustfmt" ];
@@ -175,9 +174,6 @@
           };
           shellharden = {
             command = "${lib.getExe pkgs.shellharden}";
-          };
-          bicep = {
-            command = "${lib.getExe pkgs.bicep}";
           };
           #yamlfmt = {
           #  command = "${lib.getExe pkgs.yamlfmt}";
