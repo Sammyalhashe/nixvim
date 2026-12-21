@@ -8,22 +8,27 @@ on:
 permissions: read-all
 
 jobs:
-  # Run `nix flake update` and open (or refresh) a PR if anything changed.
+  # Run `tack update` and open (or refresh) a PR if anything changed.
   update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     outputs:
-      pr: ${{ steps.update.outputs.pull-request-number }}
+      pr: ${{ steps.pr.outputs.pull-request-number }}
     steps:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
-      - id: update
-        uses: DeterminateSystems/update-flake-lock@v29
+      - run: nix run github:manic-systems/tack -- update base plugins
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - id: pr
+        uses: peter-evans/create-pull-request@v7
         with:
-          pr-title: "deps: update flake.lock"
-          commit-msg: "[flake] nix flake update"
+          branch: update-tack-pins
+          title: "deps: update tack pins"
+          commit-message: "[tack] tack update base plugins"
+          body: Automated `tack update base plugins`.
 
   # PRs opened with GITHUB_TOKEN don't trigger ci.yml, so validate here.
   check:
@@ -37,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: update_flake_lock_action
+          ref: update-tack-pins
       - uses: DeterminateSystems/nix-installer-action@v23
       - run: nix flake check -L
 
