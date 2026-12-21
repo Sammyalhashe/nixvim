@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pins, pkgs, ... }:
 {
   extraPlugins = [
     pkgs.vimPlugins.snacks-nvim
@@ -6,12 +6,7 @@
       pname = "claudecode.nvim";
       version = "v0.3.0";
       doCheck = true;
-      src = pkgs.fetchFromGitHub {
-        owner = "coder";
-        repo = "claudecode.nvim";
-        tag = "v0.3.0";
-        hash = "sha256-sOBY2y/buInf+SxLwz6uYlUouDULwebY/nmDlbFbGa8=";
-      };
+      src = pins.claudecode-nvim;
     })
   ];
 

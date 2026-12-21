@@ -1,16 +1,11 @@
-{ pkgs, ... }:
+{ pins, pkgs, ... }:
 
 let
   lazyjui-nvim = pkgs.vimUtils.buildVimPlugin {
     pname = "lazyjui.nvim";
     version = "unstable-2026-05-12";
     nvimRequireCheck = "lazyjui.config";
-    src = pkgs.fetchFromGitHub {
-      owner = "mrdwarf7";
-      repo = "lazyjui.nvim";
-      rev = "main";
-      hash = "sha256-zvNlR833ztEzEKZcqGZ1sIKf2yLo6RqmPRTnn4vBfaM=";
-    };
+    src = pins.lazyjui-nvim;
     postInstall = ''
       rm -f $out/lua/lazyjui.lua
     '';

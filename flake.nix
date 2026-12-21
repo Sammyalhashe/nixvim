@@ -1,24 +1,16 @@
 {
   description = "Sammy's NixVim configuration (forked from DecorTech)";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    nixvim = {
-      url = "github:nix-community/nixvim";
-    };
-    pre-commit-hooks = {
-      url = "github:cachix/pre-commit-hooks.nix";
-    };
-  };
+  # Inputs are tack pins (.tack/pins.toml); update with `tack update [pin|group]`.
 
   outputs =
-    {
-      nixvim,
-      flake-parts,
-      pre-commit-hooks,
-      ...
-    }@inputs:
+    { self, ... }:
+    let
+      inputs = import ./.tack // {
+        inherit self;
+      };
+      inherit (inputs) nixvim flake-parts pre-commit-hooks;
+    in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "aarch64-linux"
@@ -41,13 +33,14 @@
       perSystem =
         {
           system,
-          pkgs,
           self',
           lib,
           ...
         }:
         let
           nixvimLib = nixvim.lib.${system};
+          # flake-parts' default pkgs reads self.inputs, which is empty with tack.
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
           nixvim' = nixvim.legacyPackages.${system};
           # Build a module, parameterized by whether this is a work build.
           mkModule = work: {
@@ -58,7 +51,7 @@
             };
             # You can use `extraSpecialArgs` to pass additional arguments to your module files
             extraSpecialArgs = {
-              # inherit (inputs) foo;
+              pins = inputs;
               wsl = false;
             };
           };
@@ -91,8 +84,14 @@
             pre-commit-check = pre-commit-hooks.lib.${system}.run {
               src = ./.;
               hooks = {
-                statix.enable = true;
-                nixfmt.enable = true;
+                statix = {
+                  enable = true;
+                  settings.ignore = [ ".tack/*" ];
+                };
+                nixfmt = {
+                  enable = true;
+                  excludes = [ "^\\.tack/" ];
+                };
               };
             };
           };
