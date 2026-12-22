@@ -48,6 +48,7 @@
     ./plugins/editor/nvim-ufo.nix
     ./plugins/editor/org.nix
     ./plugins/editor/assembly.nix
+    ./plugins/editor/coqtail.nix
 
     # UI plugins
     ./plugins/ui/bufferline.nix
