@@ -79,12 +79,12 @@
     "type": "github",
     "owner": "ravitemer",
     "repo": "mcphub.nvim",
-    "rev": "250d7e8d7930f03919fa54140caf31c1bcc1ba1e",
-    "narHash": "sha256-aos2L5zyoX0MhrMH9TjG/J4ULKZFoWHMXRsNZ+p0SYU=",
-    "lastModified": 1797622342,
+    "rev": "a0032cdaa93834b0fc95b01387bf7608ce905763",
+    "narHash": "sha256-qHOsfHPhSS/fRsIao+7BGzJ5A5F4yjyzFKueEGyZlBM=",
+    "lastModified": 1798026818,
     "archive": {
-      "hash": "sha256-cFQcX/vUhGpXsgJ16oeqwfTAsiMiccLaWszd53L26Eg=",
-      "outHash": "sha256-oW5upcThpdg5VoHh5tUo/j048GfGGC0qBk+LqJM09ps="
+      "hash": "sha256-V3F41Hkwg7Vpn1VQ3uEyIkdicZKicB1qbjalLDlO2/E=",
+      "outHash": "sha256-SLEv6wKSWqF4m1ArwQea/9/Xhr9RXhMy8nZSpuibM8c="
     },
     "public": true
   },
@@ -92,18 +92,18 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-    "lastModified": 1797460341,
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+    "lastModified": 1798585937,
     "public": true
   },
   "nixvim": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nixvim",
-    "rev": "7a670a66c735f4d27b61975625582d535ae85644",
-    "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
-    "lastModified": 1796767873,
+    "rev": "12e8f8b1de16e641ba308d9f8988bb36e30c6451",
+    "narHash": "sha256-qMXFxywZDhAMCWvAUlWzzFW3aIQMqjiinYSHq26nPuE=",
+    "lastModified": 1798411983,
     "public": true
   },
   "octo-nvim": {
